@@ -111,8 +111,8 @@ evo-tls-proxy/
 
 1. 按你的后端修改 `tls-proxy.config.json`
 2. 运行 `enable.bat`
-   这一步会在需要时生成证书、修改 hosts，并设置 `NODE_EXTRA_CA_CERTS`
-3. 运行 `start-proxy-visible.bat`
+   这一步会在需要时生成证书、修改 hosts、设置 `NODE_EXTRA_CA_CERTS`，然后自动尝试启动 `start-proxy-visible.bat`
+3. 如果代理窗口没有自动出现，就手动运行 `start-proxy-visible.bat`
    在当前测试环境下，直接运行这个 `.bat` 的 Windows Terminal 表现最好
 4. 确保真实后端已启动
    如果是本地模式，EvoRouter 应监听在 `127.0.0.1:4010`
@@ -122,13 +122,15 @@ evo-tls-proxy/
 ## 启动方式
 
 - `enable.bat`
-  只负责系统配置
+  负责系统配置，并在完成后尝试启动可见代理窗口
+- `enable.ps1`
+  执行提权后的配置步骤，并保留配置窗口方便查看
 - `start-proxy-visible.bat`
-  启动可见代理窗口
+  直接启动可见代理窗口；如果你只想单独启动或重启代理，也可以手动运行它
 - `disable.bat`
   删除 hosts 条目、恢复 `NODE_EXTRA_CA_CERTS` 并停止代理进程
 
-这样拆分是刻意设计的。当前测试环境下，直接从 `.bat` 启动可见代理窗口，比从 PowerShell 间接启动更容易获得理想的 Windows Terminal 行为。
+这样拆分是刻意设计的。当前测试环境下，可见代理窗口在最终由 `start-proxy-visible.bat` 拉起时，Windows Terminal 表现最好。
 
 ## 冒烟测试
 

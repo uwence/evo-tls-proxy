@@ -111,8 +111,8 @@ Important notes:
 
 1. Configure `tls-proxy.config.json` for your target backend.
 2. Run `enable.bat`.
-   This generates certificates if needed, updates `hosts`, and sets `NODE_EXTRA_CA_CERTS`.
-3. Start the proxy with `start-proxy-visible.bat`.
+   This generates certificates if needed, updates `hosts`, sets `NODE_EXTRA_CA_CERTS`, and then launches `start-proxy-visible.bat`.
+3. If the proxy window does not appear automatically, start it manually with `start-proxy-visible.bat`.
    On the current tested setup, launching this `.bat` directly gives the best Windows Terminal behavior.
 4. Make sure your real backend is running.
    For local mode, EvoRouter should be listening on `127.0.0.1:4010`.
@@ -122,13 +122,15 @@ Important notes:
 ## Start Modes
 
 - `enable.bat`
-  Configures the system side only.
+  Configures the system side, then attempts to launch the visible proxy window.
+- `enable.ps1`
+  Performs the privileged setup steps and keeps the setup window open for review.
 - `start-proxy-visible.bat`
-  Starts the visible proxy window.
+  Starts the visible proxy window directly. You can run this manually if you want to start or restart only the proxy process.
 - `disable.bat`
   Removes the hosts entry, restores `NODE_EXTRA_CA_CERTS`, and stops the proxy process.
 
-This split is intentional. In the tested environment, starting the visible proxy window directly from `.bat` produced better Windows Terminal behavior than starting it indirectly from PowerShell.
+This split is intentional. In the tested environment, the visible proxy window behaves best when it is ultimately launched from `start-proxy-visible.bat`.
 
 ## Smoke Test
 
