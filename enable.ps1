@@ -84,30 +84,8 @@ if ($currentVal -eq $CaCrtPath) {
 
 # ── Step 4: Start TLS Proxy ──
 if (-not $SkipProxy) {
-    Write-Host "[Step 4] Starting TLS proxy..." -ForegroundColor Yellow
-    $proxyScript = Join-Path $ScriptDir "tls-proxy.js"
-
-    # Check if already running
-    $existing = Get-Process -Name "node" -ErrorAction SilentlyContinue | Where-Object {
-        try {
-            $cmdLine = (Get-CimInstance Win32_Process -Filter "ProcessId=$($_.Id)" -ErrorAction SilentlyContinue).CommandLine
-            $cmdLine -and $cmdLine -match "tls-proxy\.js"
-        } catch { $false }
-    }
-
-    if ($existing) {
-        Write-Host "  -> TLS proxy is already running (PID: $($existing.Id))." -ForegroundColor Green
-    } else {
-        $proc = Start-Process -FilePath "node" -ArgumentList "`"$proxyScript`"" -PassThru -WindowStyle Normal
-        Start-Sleep -Seconds 1
-        if (-not $proc.HasExited) {
-            Write-Host "  -> TLS proxy started (PID: $($proc.Id))." -ForegroundColor Green
-        } else {
-            Write-Host "  -> [ERROR] TLS proxy exited immediately. Check if port 443 is available." -ForegroundColor Red
-            Read-Host "Press Enter to exit"
-            exit 1
-        }
-    }
+    Write-Host "[Step 4] Proxy auto-start skipped by design." -ForegroundColor Yellow
+    Write-Host "  -> Run start-proxy-visible.bat manually to launch the proxy in Windows Terminal." -ForegroundColor Green
 } else {
     Write-Host "[Step 4] Skipped proxy start (--SkipProxy)." -ForegroundColor Gray
 }
@@ -121,7 +99,8 @@ Write-Host ""
 Write-Host "  Checklist:" -ForegroundColor White
 Write-Host "    [1] Remove ANTHROPIC_BASE_URL from your environment (if set)" -ForegroundColor Yellow
 Write-Host "    [2] Restart Claude Code / any terminal that uses it" -ForegroundColor Yellow
-Write-Host "    [3] EvoRouter must be running on port 4010" -ForegroundColor Yellow
+Write-Host "    [3] Run start-proxy-visible.bat to start the TLS proxy" -ForegroundColor Yellow
+Write-Host "    [4] EvoRouter must be running on port 4010" -ForegroundColor Yellow
 Write-Host ""
 Write-Host "  To disable: run disable.bat or disable.ps1" -ForegroundColor Gray
 Write-Host ""
