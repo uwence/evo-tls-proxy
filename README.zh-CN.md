@@ -180,6 +180,30 @@ Claude 日志中的佐证：
 
 这不是严格意义上的基准测试，但它正是这个项目存在的实际价值所在。
 
+## 为什么这个项目仍然有意义
+
+Claude Code 现在还有一个官方修复，大意是：
+
+> Fixed API 400 errors when using `ANTHROPIC_BASE_URL` with a third-party gateway - tool search now correctly detects proxy endpoints and disables `tool_reference` blocks
+
+这个修复当然有价值，但它并不等于透明代理方案已经没有必要。
+
+它实际说明的是：
+
+- Claude Code 现在能更正确地识别第三方网关
+- 在检测到 third-party gateway 时，它会主动关闭一部分不兼容的 `tool_reference` 相关内容
+- 这样可以减少过去那类 `400` 错误
+
+但这依然属于“第三方分支下的兼容性降级处理”。
+
+而本项目想解决的是另一件事：
+
+- 尽量让 Claude Code 保持在 first-party `api.anthropic.com` 的客户端路径上
+- 尽量避免一开始就进入 third-party gateway 检测分支
+- 目标不是“让降级后的第三方模式少报错”，而是“尽量保留更接近官方路径的客户端行为”
+
+所以，这个官方修复提升的是 third-party 兼容性；而 `evo-tls-proxy` 仍然在解决另外一个目标：尽量保留 first-party 行为。
+
 ## 已知限制
 
 - `POST /v1/messages/count_tokens?beta=true` 目前并不是所有后端都完整兼容

@@ -180,6 +180,28 @@ Supporting evidence from Claude logs:
 
 This is not a formal benchmark, but it is the practical reason this project exists.
 
+## Why This Still Matters
+
+Claude Code has also shipped a fix described roughly as:
+
+> Fixed API 400 errors when using `ANTHROPIC_BASE_URL` with a third-party gateway - tool search now correctly detects proxy endpoints and disables `tool_reference` blocks
+
+That fix is useful, but it does not make the transparent proxy approach obsolete.
+
+What it means in practice:
+
+- Claude Code now behaves more safely when it detects a third-party gateway
+- It avoids some incompatible request shapes that could previously cause `400` errors
+- But this is still a third-party code path with feature-aware downgrade behavior
+
+What this project is trying to preserve is different:
+
+- Keep Claude Code on the first-party `api.anthropic.com` client path
+- Avoid falling into the third-party gateway detection branch in the first place
+- Preserve behavior that is closer to the official host path instead of only making the downgraded third-party path less error-prone
+
+So the official fix improves third-party compatibility, while `evo-tls-proxy` still targets a different goal: preserving as much first-party client behavior as possible.
+
 ## Known Limitations
 
 - `POST /v1/messages/count_tokens?beta=true` is not fully handled in every backend setup yet
