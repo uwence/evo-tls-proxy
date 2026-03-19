@@ -1,0 +1,6 @@
+{
+  "listenPort": 443,
+  "targetHost": "127.0.0.1",
+  "targetPort": 4010,
+  "certsDir": "./certs"
+}
